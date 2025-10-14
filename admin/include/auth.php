@@ -724,8 +724,9 @@ class auth extends database{
 
                    public function single_product($product_id)
                    {
-                        $sql = "SELECT * FROM products WHERE id = $product_id";
+                        $sql = "SELECT * FROM products WHERE id = :product_id";
                         $stmt = $this->conn->prepare($sql);
+                        $stmt->bindParam(':product_id', $product_id, PDO::PARAM_INT);
                         $stmt->execute();
                         $result=$stmt->fetch(PDO::FETCH_ASSOC);
                         return $result;
@@ -896,6 +897,16 @@ class auth extends database{
 				            $stmt->execute();
                     $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     return $result ;
+                  }
+
+                  public function get_category_name($cat_id)
+                  {
+                        $sql = "SELECT cat_name FROM category WHERE id = :cat_id";
+                        $stmt = $this->conn->prepare($sql);
+                        $stmt->bindParam(':cat_id', $cat_id, PDO::PARAM_INT);
+                        $stmt->execute();
+                        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+                        return $result ? $result['cat_name'] : false;
                   }
           
                   

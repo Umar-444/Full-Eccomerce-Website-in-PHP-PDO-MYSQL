@@ -2,11 +2,21 @@
  include 'include/header.php';
  $product = new auth();
 
- if (isset($_GET['p_id']))
-  {
-     $product_id = $_GET['p_id'];
-     $row = $product->single_product($product_id);
-  }
+if (isset($_GET['p_id']))
+ {
+    $product_id = $_GET['p_id'];
+    $row = $product->single_product($product_id);
+    
+    // Check if product exists
+    if (!$row) {
+        header("Location: index.php");
+        exit();
+    }
+ }
+else {
+    header("Location: index.php");
+    exit();
+}
 
  
 ?>

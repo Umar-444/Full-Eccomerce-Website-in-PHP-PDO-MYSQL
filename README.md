@@ -139,7 +139,7 @@ Contributions are welcome. Please open an issue or pull request with a clear des
 MIT License. See `LICENSE` if provided. Otherwise, assume MIT for this demo.
 
 ## Acknowledgements
-- Styles inspired by the Electro template and third‑party packages used (Bootstrap, jQuery, Slick, noUiSlider, Font Awesome).
+- Styles inspired by the Umar-Mart template and third‑party packages used (Bootstrap, jQuery, Slick, noUiSlider, Font Awesome).
 
 ## Contact & Support
 - Email: [mailto:Umarpak995@gmail.com](mailto:Umarpak995@gmail.com)
@@ -148,4 +148,4 @@ MIT License. See `LICENSE` if provided. Otherwise, assume MIT for this demo.
 ### Buy Me a Coffee
 [Buy Me a Coffee](https://www.buymeacoffee.com/umar444)
 
-If you’d like to sponsor or collaborate, feel free to reach out via email or LinkedIn.
+If you’d like to sponsor or collaborate, feel free to reach out via email or LinkedIn....

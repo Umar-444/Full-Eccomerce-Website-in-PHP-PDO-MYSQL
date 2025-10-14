@@ -14,7 +14,19 @@
 					<div class="col-md-12">
 						<ul class="breadcrumb-tree">
 							<li><a href="index.php">Home</a></li>
-							<li><a href="#">All Categories</a></li>
+							<li class="active">
+								<?php 
+								if (isset($_GET['cat_id'])) {
+									$cat_id = $_GET['cat_id'];
+									$cat_name = $product->get_category_name($cat_id);
+									echo htmlspecialchars($cat_name ? $cat_name : 'Category');
+								} elseif (isset($_GET['search'])) {
+									echo 'Search Results';
+								} else {
+									echo 'All Products';
+								}
+								?>
+							</li>
 						</ul>
 					</div>
 				</div>
@@ -33,7 +45,7 @@
 	          
 			
 				<!-- ASIDE -->
-					<div id="aside" class="col-md-2">
+					<div id="aside" class="col-md-3">
 						<!-- aside Widget -->
 						<div class="aside">
 							<h3 class="aside-title">Categories</h3>
@@ -80,184 +92,117 @@
 					<!-- /ASIDE -->
 
 					<!-- STORE -->
-					<div id="store" class="col-md-10">
+					<div id="store" class="col-md-9">
+						<!-- section title -->
+						<div class="col-md-12">
+							<div class="section-title">
+								<h3 class="title">
+									<?php 
+									if (isset($_GET['cat_id'])) {
+										$cat_id = $_GET['cat_id'];
+										$cat_name = $product->get_category_name($cat_id);
+										echo htmlspecialchars($cat_name ? $cat_name : 'Category Products');
+									} elseif (isset($_GET['search'])) {
+										echo 'Search Results for: ' . htmlspecialchars($_GET['search']);
+									} else {
+										echo 'All Products';
+									}
+									?>
+								</h3>
+							</div>
+						</div>
+						<!-- /section title -->
 								
 						<!-- /store top filter -->
 						<!-- store products -->
 						<div class="row">
 							<!-- product -->
 							<?php
-							     
-								 if (isset($_GET['cat_id']))
-								  {
-									 $cat_id = $_GET['cat_id'];
-									 $cat = $product->fetchByCategory($cat_id);
-									
-									 foreach($cat as $row)
-									 {
-									   
-                                       $images = $row['images'];  
-									   $new_images = explode(",", $images);
-                                    							
-									?>
-							<div class="col-md-4 col-xs-6">
-							<a href="product.php?p_id=<?php echo $row['id']?>">	
-							<div class="product">
-									<div class="product-img">
-										<img width="100px" height="280px" src="./uploads/<?php echo $new_images[0]?>" alt="">
-										<div class="product-label">
-											<?php $percent = ( ($row['p_discount'] - $row['p_price'] ) * 100) / $row['p_discount'];?>
-											<span class="sale"><?php echo ceil($percent);?>%</span>
-											<span class="new">NEW</span>
-										</div>
-									</div>
-									<div class="product-body">
-										<p class="product-category">Category</p>
-										<h3 class="product-name"><a href="#">product name goes here</a></h3>
-										<h4 class="product-price">$<?php echo $row['p_price']?> <del class="product-old-price">$<?php echo $row['p_discount']?></del></h4>
-									<?php
-									$p_id = $row['id'];
-									$result1 = $product->total_reviews($p_id);
-									$result2=round($result1['avg']);
-									for ($i=1; $i < 6; $i++) { 
-										if($result2 >= $i)
-										 {
-											echo '<span value="'.$i.'"></span><i style="color:red;" class="fa fa-star checked"></i>';
-										 }
-										else
-										  {
-                                            echo '';
-										  }
-									}
-									?>
-										
-										<div class="product-btns">
-											<a href="product.php?p_id=<?php echo $row['id']?>" class="quick-view"><i class="fa fa-eye"></i><span class="tooltipp"></span></a>
-										</div>
-									</div>
-									<div class="add-to-cart">
-										<button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> add to cart</button>
-									</div>
-								</div>
-							</div>
-							</a>
-							<?php
-							 }
-							
-								 }elseif(isset($_GET['search']))
-								 {
-                                    $search = $_GET['search'];
-                                    $s = $cuser->search_form($search);
-									foreach($s as $row)
-									{
-									  
-									  $images = $row['images'];  
-									  $new_images = explode(",", $images);
-															   
-								   ?>
-						   <div class="col-md-4 col-xs-6">
-						   <a href="product.php?p_id=<?php echo $row['id']?>">	
-						   <div class="product">
-								   <div class="product-img">
-									   <img width="100px" height="280px" src="./uploads/<?php echo $new_images[0]?>" alt="">
-									   <div class="product-label">
-										   <?php $percent = ( ($row['p_discount'] - $row['p_price'] ) * 100) / $row['p_discount'];?>
-										   <span class="sale"><?php echo ceil($percent);?>%</span>
-										   <span class="new">NEW</span>
-									   </div>
-								   </div>
-								   <div class="product-body">
-									   <p class="product-category">Category</p>
-									   <h3 class="product-name"><a href="#">product name goes here</a></h3>
-									   <h4 class="product-price">$<?php echo $row['p_price']?> <del class="product-old-price">$<?php echo $row['p_discount']?></del></h4>
-								   <?php
-								   $p_id = $row['id'];
-								   $result1 = $product->total_reviews($p_id);
-								   $result2=round($result1['avg']);
-								   for ($i=1; $i < 6; $i++) { 
-									   if($result2 >= $i)
-										{
-										   echo '<span value="'.$i.'"></span><i style="color:red;" class="fa fa-star checked"></i>';
-										}
-									   else
-										 {
-										   echo '';
-										 }
-								   }
-								   ?>
-									   
-									   <div class="product-btns">
-										   <a href="product.php?p_id=<?php echo $row['id']?>" class="quick-view"><i class="fa fa-eye"></i><span class="tooltipp"></span></a>
-									   </div>
-								   </div>
-								   <div class="add-to-cart">
-									   <button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> add to cart</button>
-								   </div>
-							   </div>
-						   </div>
-						   </a>
-						   <?php
+							// Fix: Remove stray ending '}' and 'elseif'/else bugs, 
+							// unify safe discount calculation, HTML, and PHP tag placement
+							if (isset($_GET['cat_id'])) {
+								$cat_id = $_GET['cat_id'];
+								$cat = $product->fetchByCategory($cat_id);
+								$product_list = is_array($cat) ? $cat : [];
+							} elseif (isset($_GET['search'])) {
+								$search = $_GET['search'];
+								$s = $product->search_form($search);
+								$product_list = is_array($s) ? $s : [];
+							} else {
+								$product_list = isset($result) && is_array($result) ? $result : [];
 							}
-						   
-								 }
-								  else{
-						
-									 foreach($result as $row)
-									 {
-									   
-                                       $images = $row['images'];  
-									   $new_images = explode(",", $images);
-                                    							
-									?>
-							<div  class="col-md-4 col-xs-6">
-							<a href="product.php?p_id=<?php echo $row['id']?>">	
-							<div class="product">
-									<div class="product-img">
-										<img src="./uploads/<?php echo $new_images[0]?>" alt="">
-										<div class="product-label">
-											<?php $percent = ( ($row['p_discount'] - $row['p_price'] ) * 100) / $row['p_discount'];?>
-											<span class="sale"><?php echo ceil($percent);?>%</span>
-											<span class="new">NEW</span>
-										</div>
-									</div>
-									<div class="product-body">
-										<p class="product-category">Category</p>
-										<h3 class="product-name"><a href="#">product name goes here</a></h3>
-										<h4 class="product-price">$<?php echo $row['p_price']?> <del class="product-old-price">$<?php echo $row['p_discount']?></del></h4>
-									<?php
-									$p_id = $row['id'];
-									$result1 = $product->total_reviews($p_id);
-									$result2=round($result1['avg']);
-									for ($i=1; $i < 6; $i++) { 
-										if($result2 >= $i)
-										 {
-											echo '<span value="'.$i.'"></span><i style="color:red;" class="fa fa-star checked"></i>';
-										 }
-										else
-										  {
-                                            echo '';
-										  }
-									}
-									?>
-										
-										<div class="product-btns">
-											<a href="product.php?p_id=<?php echo $row['id']?>" class="quick-view"><i class="fa fa-eye"></i><span class="tooltipp"></span></a>
-										</div>
-									</div>
-									<!-- <div class="add-to-cart">
-										<button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> add to cart</button>
-									</div> -->
-								</div>
-							</div>
-							</a>
-							<?php
-							 }}
-							?>
-							<!-- /product -->
-
 							
+							foreach ($product_list as $row):
+								$images = $row['images'];
+								$new_images = explode(",", $images);
+								$p_price = floatval($row['p_price']);
+								$p_discount = floatval($row['p_discount']);
+								// Safe discount percent calculation
+								$percent = 0;
+								if ($p_discount > 0 && $p_discount > $p_price) {
+									$percent = (($p_discount - $p_price) * 100) / $p_discount;
+								}
+							?>
+							<div class="col-md-3 col-xs-6">
+								<a href="product.php?p_id=<?php echo $row['id']?>">	
+									<div class="product">
+										<div class="product-img">
+											<img width="100px" height="280px" src="./uploads/<?php echo htmlspecialchars($new_images[0]); ?>" alt="<?php echo htmlspecialchars($row['p_name'] ?? ''); ?>">
+											<div class="product-label">
+												<?php if ($percent > 0): ?>
+													<span class="sale"><?php echo ceil($percent); ?>%</span>
+												<?php endif; ?>
+												<span class="new">NEW</span>
+											</div>
+										</div>
+										<div class="product-body">
+											<p class="product-category"></p>
+												<?php echo !empty($row['cat_name']) ? htmlspecialchars($row['cat_name']) : 'Category'; ?>
+											</p>
+											<h3 class="product-name">
+												<a href="product.php?p_id=<?php echo $row['id']; ?>"><?php echo htmlspecialchars($row['p_name'] ?? ''); ?></a>
+											</h3>
+											<h4 class="product-price">
+												Rs <?php echo htmlspecialchars($row['p_price']); ?>
+												<?php if ($row['p_discount'] > 0 && $row['p_discount'] > $row['p_price']) { ?>
+													<del class="product-old-price">Rs <?php echo htmlspecialchars($row['p_discount']); ?></del>
+												<?php } ?>
+											</h4>
+											<?php
+												$p_id = $row['id'];
+												$result1 = $product->total_reviews($p_id);
+												$avg = (float)($result1['avg'] ?? 0);
+												$result2 = (int)round($avg);
+												for ($i = 1; $i < 6; $i++) { 
+													if ($result2 >= $i) {
+														echo '<span value="'.$i.'"></span><i style="color:red;" class="fa fa-star checked"></i>';
+													} else {
+														echo '<i class="fa fa-star checked"></i>';
+													}
+												}
+											?>
+											<div class="product-btns">
+												<a href="product.php?p_id=<?php echo $row['id']; ?>" class="quick-view"><i class="fa fa-eye"></i><span class="tooltipp"></span></a>
+											</div>
+										</div>
+										<!-- <div class="add-to-cart">
+											<button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> add to cart</button>
+										</div> -->
+									</div>
+								</a>
+							</div>
+							<?php endforeach; ?>
+							<!-- /product -->
 						</div>
 						<!-- /store products -->
+						
+						<?php if (count($product_list) > 12): ?>
+						<div class="row">
+							<div class="col-md-12 text-center">
+								<button id="load-more-store" class="primary-btn" style="margin-top:30px;">Load More</button>
+							</div>
+						</div>
+						<?php endif; ?>
 
 						
 					</div>
@@ -319,6 +264,33 @@
 		<script src="js/nouislider.min.js"></script>
 		<script src="js/jquery.zoom.min.js"></script>
 		<script src="js/main.js"></script>
+		
+		<script>
+		// Load More functionality for store page
+		document.addEventListener('DOMContentLoaded', function() {
+			var loadMoreBtn = document.getElementById('load-more-store');
+			if (loadMoreBtn) {
+				var products = document.querySelectorAll('#store .col-md-4');
+				var productsPerRow = 3;
+				var shown = 12; // Show first 12 products initially
+				
+				// Hide products beyond the first 12
+				for (var i = shown; i < products.length; i++) {
+					products[i].style.display = 'none';
+				}
+				
+				loadMoreBtn.addEventListener('click', function() {
+					for (var i = shown; i < shown + productsPerRow && i < products.length; i++) {
+						products[i].style.display = '';
+					}
+					shown += productsPerRow;
+					if (shown >= products.length) {
+						loadMoreBtn.style.display = 'none';
+					}
+				});
+			}
+		});
+		</script>
 
 	</body>
 </html>

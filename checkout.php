@@ -4,8 +4,7 @@
   $user_id = $_SESSION['uid'];
   $result = $cuser->checkOut_fetch($user_id);
   $result1 = $cuser->checkOut_product($user_id);
-//   print_r($result1);
-//   exit();
+
 ?>
 		<!-- /NAVIGATION -->
 
