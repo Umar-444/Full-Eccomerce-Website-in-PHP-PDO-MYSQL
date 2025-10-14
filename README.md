@@ -89,11 +89,14 @@ Slick and noUiSlider are initialized in `js/main.js`. Carousels and UI widgets a
 - Manage brands, categories, subcategories, products, orders, users, and notifications.
 
 ## Screenshots
-![Homepage](screenshot/Index.png)
-![Product Page](screenshot/Product.png)
-![Store Listing](screenshot/Store.png)
-![Checkout](screenshot/Checkout.png)
-![Regular UI](screenshot/Regular.png)
+![Homepage]<img width="1217" height="906" alt="image" src="https://github.com/user-attachments/assets/17c07cc1-7f82-4142-9e25-4fb6c99e235c" />
+
+![Product Page]<img width="1102" height="869" alt="image" src="https://github.com/user-attachments/assets/050fe6a4-0cf8-4acb-a4a7-920621822f78" />
+
+![Store Listing]<img width="1233" height="905" alt="image" src="https://github.com/user-attachments/assets/0b6c762b-b2e7-438e-a3fb-eddfeaa4ce4c" />
+
+![Checkout]<img width="1379" height="908" alt="image" src="https://github.com/user-attachments/assets/78f40c02-c5fd-4ec0-9954-1252699f3806" />
+
 
 ## Sample Data (Optional Seeders)
 Optional SQL seed data is available for quick setup: products, orders, users, categories, subcategories, cart, reviews, and notifications. You can insert sample rows directly via phpMyAdmin using your own data or extend the provided schema in `Database SQL/db_shop.sql`.
