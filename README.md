@@ -122,15 +122,6 @@ VALUES ('Sample Product', 1999, 1, NOW());
 - Google Map key invalid: replace with your own API key or remove the map script.
 - On Windows (Laragon), line ending warnings about CRLF can be ignored.
 
-## Roadmap / Potential Improvements
-- Password hashing and secure authentication flows
-- CSRF tokens on all forms
-- Prepared statements for every input path
-- Image validation and secure upload handling
-- Environment variables for secrets (`.env`), separate config per environment
-- Docker setup for reproducible local dev
-- Unit/integration tests
-- Optional payment integration (Stripe/PayPal) — not included in this demo
 
 ## Contribution
 Contributions are welcome. Please open an issue or pull request with a clear description of changes.
@@ -149,3 +140,4 @@ MIT License. See `LICENSE` if provided. Otherwise, assume MIT for this demo.
 [Buy Me a Coffee](https://www.buymeacoffee.com/umar444)
 
 If you’d like to sponsor or collaborate, feel free to reach out via email or LinkedIn....
+
